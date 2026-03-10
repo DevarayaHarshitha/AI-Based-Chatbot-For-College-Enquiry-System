@@ -1,0 +1,42 @@
+version: "3.1"
+
+intents:
+  - greet
+  - select_college
+  - ask_courses
+  - ask_fees
+  - ask_placements
+  - ask_admission
+  - ask_location
+  - ask_eligibility
+  - ask_website
+  - ask_hostel
+  - goodbye
+
+entities:
+  - college_name
+
+slots:
+  college_name:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: college_name
+
+responses:
+  utter_greet:
+    - text: "Welcome to College Inquiry Bot. Please select a college."
+
+  utter_ask_college:
+    - text: "Which college would you like information about?"
+
+  utter_goodbye:
+    - text: "Thank you."
+
+actions:
+  - action_answer_inquiry
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
